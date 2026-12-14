@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-const framePaths = Array.from({ length: 57 }, (_, index) =>
+const framePaths = Array.from({ length: 200 }, (_, index) =>
   `/sequences/intro/frame-${String(index + 1).padStart(3, "0")}.webp`,
 );
 
@@ -26,7 +26,6 @@ export function ScrollFilm() {
 
     gsap.registerPlugin(ScrollTrigger);
     let currentFrame = -1;
-    let targetFrame = 0;
     const frames = framePaths.map((path) => {
       const image = new Image();
       image.src = path;
@@ -60,7 +59,9 @@ export function ScrollFilm() {
       if (counter) counter.textContent = `${String(index + 1).padStart(2, "0")} / ${String(frames.length).padStart(2, "0")}`;
     };
 
-    const onFrameReady = () => drawFrame(targetFrame);
+    const onFrameReady = () => {
+      if (currentFrame < 0) drawFrame(0);
+    };
     frames.forEach((image) => image.addEventListener("load", onFrameReady));
     resizeCanvas();
     drawFrame(0);
@@ -77,8 +78,8 @@ export function ScrollFilm() {
       scrub: 0.65,
       invalidateOnRefresh: true,
       onUpdate: (self) => {
-        targetFrame = Math.min(frames.length - 1, Math.round(self.progress * (frames.length - 1)));
-        if (targetFrame !== currentFrame) drawFrame(targetFrame);
+        const frameIndex = Math.min(frames.length - 1, Math.round(self.progress * (frames.length - 1)));
+        if (frameIndex !== currentFrame) drawFrame(frameIndex);
       },
     });
 
@@ -105,7 +106,7 @@ export function ScrollFilm() {
         </div>
         <div className="cinematic-bottomline">
           <span>AN ENGINEERING MINDSET / IN MOTION</span>
-          <span className="cinematic-counter" ref={counterRef}>01 / 57</span>
+          <span className="cinematic-counter" ref={counterRef}>001 / 200</span>
         </div>
         <div className="cinematic-progress-track"><span ref={progressRef} /></div>
         <div className="cinematic-scroll-cue">KEEP SCROLLING <span>↓</span></div>
