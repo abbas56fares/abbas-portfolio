@@ -8,10 +8,10 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, useReducedMotion } from "motion/react";
 import { profile } from "@/content/profile";
+import { projects } from "@/content/projects";
 import { experience } from "@/content/experience";
 import { skillGroups, technologies } from "@/content/skills";
 import { ScrollFilm } from "@/components/scroll-film";
-import { ProjectOrbit } from "@/features/projects/components/project-orbit";
 
 const Workspace = dynamic(() => import("@/features/workspace/components/workspace-scene"), {
   ssr: false,
@@ -113,7 +113,20 @@ export function Portfolio() {
         <div className="workspace-frame"><Workspace /></div>
       </section>
 
-      <ProjectOrbit />
+      <section className="work-section section-pad" id="work">
+        <div className="section-meta" data-reveal><span>03 / SELECTED WORK</span><span>THINGS I'VE BUILT & EXPLORED</span></div>
+        <div className="work-heading" data-reveal><h2>Selected <em>work.</em></h2><p>A mix of practical applications, concepts and ongoing explorations. Each one taught me something worth carrying forward.</p></div>
+        <div className="project-list">
+          {projects.map((project) => (
+            <Link href={`/projects/${project.slug}`} className="project-row" key={project.slug}>
+              <span className="project-number">{project.number}</span>
+              <div className="project-art" style={{ background: project.gradient }}><span>{project.monogram}</span><i /></div>
+              <div className="project-info"><p className="eyebrow">{project.category} <span>/</span> {project.year}</p><h3>{project.title}</h3><p>{project.description}</p><div className="project-tags">{project.stack.slice(0, 4).map((tag) => <span key={tag}>{tag}</span>)}</div></div>
+              <span className="project-arrow"><ArrowUpRight size={20}/></span>
+            </Link>
+          ))}
+        </div>
+      </section>
 
       <section className="stack-section section-pad" id="stack">
         <div className="section-meta" data-reveal><span>04 / TOOLS & TECHNOLOGIES</span><span>THE TOOLBOX IS NEVER THE GOAL</span></div>
