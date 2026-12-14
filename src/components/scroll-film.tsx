@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-const framePaths = Array.from({ length: 200 }, (_, index) =>
-  `/sequences/intro/frame-${String(index + 1).padStart(3, "0")}.webp`,
+const framePaths = Array.from({ length: 16 }, (_, index) =>
+  `/sequences/intro/frame-${String(index + 1).padStart(2, "0")}.webp`,
 );
 
 export function ScrollFilm() {
@@ -106,7 +106,7 @@ export function ScrollFilm() {
         </div>
         <div className="cinematic-bottomline">
           <span>AN ENGINEERING MINDSET / IN MOTION</span>
-          <span className="cinematic-counter" ref={counterRef}>001 / 200</span>
+          <span className="cinematic-counter" ref={counterRef}>01 / 16</span>
         </div>
         <div className="cinematic-progress-track"><span ref={progressRef} /></div>
         <div className="cinematic-scroll-cue">KEEP SCROLLING <span>↓</span></div>
