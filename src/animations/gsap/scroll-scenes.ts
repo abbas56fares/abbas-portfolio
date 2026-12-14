@@ -1,4 +1,5 @@
 import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export function createScrubbedScene(trigger: Element, target: Element) {
   return gsap.fromTo(target, { rotate: -4, y: 30 }, {

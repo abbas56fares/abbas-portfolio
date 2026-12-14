@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas } from "@react-three/fiber";
-import { Float, Html, OrbitControls } from "@react-three/drei";
+import { Float, Html, OrbitControls, PresentationControls } from "@react-three/drei";
 import { Suspense, useMemo, useState } from "react";
 import * as THREE from "three";
 import { ArrowUpRight, Box, Cpu, Database, Layers3, Workflow } from "lucide-react";

@@ -3,15 +3,15 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUpRight, Menu, X, Code2, Layers3, Sparkles, Terminal } from "lucide-react";
+import { ArrowDown, ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X, MoveUpRight, Code2, Layers3, Sparkles, Terminal } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, useReducedMotion } from "motion/react";
 import { profile } from "@/content/profile";
-import { projects } from "@/content/projects";
 import { experience } from "@/content/experience";
 import { skillGroups, technologies } from "@/content/skills";
 import { ScrollFilm } from "@/components/scroll-film";
+import { ProjectOrbit } from "@/features/projects/components/project-orbit";
 
 const Workspace = dynamic(() => import("@/features/workspace/components/workspace-scene"), {
   ssr: false,
@@ -78,7 +78,7 @@ export function Portfolio() {
           <p className="eyebrow hero-kicker"><span className="availability-dot" /> SOFTWARE ENGINEER <span className="eyebrow-separator">/</span> {profile.location.toUpperCase()}</p>
           <h1 className="hero-title">
             <span className="hero-line"><span className="hero-title-line">Building</span></span>
-            <span className="hero-line"><span className="hero-title-line">what&apos;s <em>next.</em></span></span>
+            <span className="hero-line"><span className="hero-title-line">what's <em>next.</em></span></span>
           </h1>
           <div className="hero-bottom">
             <p>{profile.intro}</p>
@@ -113,24 +113,11 @@ export function Portfolio() {
         <div className="workspace-frame"><Workspace /></div>
       </section>
 
-      <section className="work-section section-pad" id="work">
-        <div className="section-meta" data-reveal><span>03 / SELECTED WORK</span><span>THINGS I&apos;VE BUILT &amp; EXPLORED</span></div>
-        <div className="work-heading" data-reveal><h2>Selected <em>work.</em></h2><p>A mix of practical applications, concepts and ongoing explorations. Each one taught me something worth carrying forward.</p></div>
-        <div className="project-list">
-          {projects.map((project) => (
-            <Link href={`/projects/${project.slug}`} className="project-row" key={project.slug}>
-              <span className="project-number">{project.number}</span>
-              <div className="project-art" style={{ background: project.gradient }}><span>{project.monogram}</span><i /></div>
-              <div className="project-info"><p className="eyebrow">{project.category} <span>/</span> {project.year}</p><h3>{project.title}</h3><p>{project.description}</p><div className="project-tags">{project.stack.slice(0, 4).map((tag) => <span key={tag}>{tag}</span>)}</div></div>
-              <span className="project-arrow"><ArrowUpRight size={20}/></span>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <ProjectOrbit />
 
       <section className="stack-section section-pad" id="stack">
         <div className="section-meta" data-reveal><span>04 / TOOLS & TECHNOLOGIES</span><span>THE TOOLBOX IS NEVER THE GOAL</span></div>
-        <div className="stack-heading" data-reveal><h2>Tools for the <em>job.</em></h2><p>I choose technology based on the problem, constraints and long-term maintenance—not just what&apos;s trending.</p></div>
+        <div className="stack-heading" data-reveal><h2>Tools for the <em>job.</em></h2><p>I choose technology based on the problem, constraints and long-term maintenance—not just what's trending.</p></div>
         <div className="stack-layout">
           <div className="tech-list" data-reveal>
             {technologies.map((tech, index) => <button key={tech.name} className={`tech-button ${activeTech.name === tech.name ? "active" : ""}`} onClick={() => setActiveTech(tech)}><span>0{index + 1}</span>{tech.name}<ArrowUpRight size={15}/></button>)}
@@ -152,8 +139,8 @@ export function Portfolio() {
 
       <section className="contact-section section-pad" id="contact">
         <div className="contact-orbit" aria-hidden="true"><span/><span/><span/></div>
-        <div className="section-meta" data-reveal><span>06 / WHAT&apos;S NEXT</span><span>HAVE A GOOD PROBLEM?</span></div>
-        <div className="contact-content" data-reveal><p className="eyebrow"><span className="availability-dot"/> {profile.availability.toUpperCase()}</p><h2>Let&apos;s make<br/><em>something useful.</em></h2><a className="contact-button" href={`mailto:${profile.email}`}>Start a conversation <ArrowUpRight size={18}/></a></div>
+        <div className="section-meta" data-reveal><span>06 / WHAT'S NEXT</span><span>HAVE A GOOD PROBLEM?</span></div>
+        <div className="contact-content" data-reveal><p className="eyebrow"><span className="availability-dot"/> {profile.availability.toUpperCase()}</p><h2>Let's make<br/><em>something useful.</em></h2><a className="contact-button" href={`mailto:${profile.email}`}>Start a conversation <ArrowUpRight size={18}/></a></div>
         <footer className="site-footer"><Link href="#" className="footer-brand">AF<span>© 2026</span></Link><div className="footer-socials">{profile.socials.map((social) => <a href={social.href} key={social.label} target="_blank" rel="noreferrer">{social.label} <ArrowUpRight size={13}/></a>)}<a href={`mailto:${profile.email}`}>Email <ArrowUpRight size={13}/></a></div><span className="footer-note">DESIGNED & BUILT WITH INTENTION.</span></footer>
       </section>
     </main>
