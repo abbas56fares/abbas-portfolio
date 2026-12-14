@@ -11,6 +11,7 @@ import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { experience } from "@/content/experience";
 import { skillGroups, technologies } from "@/content/skills";
+import { ScrollFilm } from "@/components/scroll-film";
 
 const Workspace = dynamic(() => import("@/features/workspace/components/workspace-scene"), {
   ssr: false,
@@ -87,6 +88,8 @@ export function Portfolio() {
         <div className="hero-index"><span>PORTFOLIO</span><span>2026 — 2027</span></div>
         <div className="hero-scroll"><span className="scroll-line" /> SCROLL TO EXPLORE</div>
       </section>
+
+      <ScrollFilm />
 
       <section className="intro-section section-pad" id="about">
         <div className="section-meta" data-reveal><span>01 / A LITTLE ABOUT ME</span><span>THE PERSON BEHIND THE PIXELS</span></div>
