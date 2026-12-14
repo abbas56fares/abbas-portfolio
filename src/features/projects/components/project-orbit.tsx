@@ -146,7 +146,6 @@ function OrbitCard({
 
 export function ProjectOrbit() {
   const sectionRef = useRef<HTMLElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [manualActive, setManualActive] = useState<number | null>(null);
@@ -155,8 +154,7 @@ export function ProjectOrbit() {
 
   useEffect(() => {
     const section = sectionRef.current;
-    const stage = stageRef.current;
-    if (!section || !stage) return;
+    if (!section) return;
     gsap.registerPlugin(ScrollTrigger);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {
@@ -167,9 +165,12 @@ export function ProjectOrbit() {
       trigger: section,
       start: "top top",
       end: () => `+=${Math.max(window.innerHeight * (projects.length + 0.7), 2200)}`,
-      pin: stage,
+      pin: section,
+      pinSpacing: true,
+      anticipatePin: 1,
       scrub: 0.7,
       invalidateOnRefresh: true,
+      refreshPriority: 1,
       onUpdate: (self) => {
         setProgress(self.progress);
         setManualActive(null);
@@ -194,7 +195,7 @@ export function ProjectOrbit() {
   const orbitIndex = progress * (projects.length - 1);
   return (
     <section className="project-orbit-section" id="work" ref={sectionRef} aria-label="Selected projects orbit">
-      <div className="project-orbit-stage" ref={stageRef}>
+      <div className="project-orbit-stage">
         <div className="project-orbit-heading">
           <p className="eyebrow"><span className="availability-dot" /> 03 / SELECTED WORK</p>
           <h2>Built around<br/><em>the problem.</em></h2>
