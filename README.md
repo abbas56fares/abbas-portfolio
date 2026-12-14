@@ -1,6 +1,6 @@
 # Abbas Fares — Interactive Portfolio
 
-A Next.js portfolio starter featuring GSAP scroll timelines, Motion UI interactions, and a selectable Three.js workspace scene.
+A Next.js portfolio featuring GSAP scroll timelines, Motion UI interactions, a selectable Three.js workspace, and a continuous scroll-controlled 3D camera journey.
 
 ## Requirements
 
