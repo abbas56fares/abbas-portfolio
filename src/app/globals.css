@@ -257,3 +257,34 @@ main { overflow: clip; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Scroll-scrubbed continuous 3D camera journey */
+.cinematic-sequence { height: 420vh; position: relative; background: #101210; }
+.cinematic-stage { height: 100svh; min-height: 560px; width: 100%; position: relative; overflow: hidden; isolation: isolate; background: #101210; }
+.cinematic-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.cinematic-fallback { position: absolute; z-index: 4; inset: auto 8% 18%; color: #fff; font-size: 13px; }
+.cinematic-vignette { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(10,13,11,.91) 0%, rgba(10,13,11,.58) 35%, rgba(10,13,11,.04) 76%), linear-gradient(0deg, rgba(10,13,11,.72), transparent 25%, transparent 72%, rgba(10,13,11,.22)); }
+.cinematic-copy { position: absolute; z-index: 2; left: 11.5vw; top: 50%; transform: translateY(-50%); max-width: 570px; pointer-events: none; }
+.cinematic-copy .eyebrow { display: flex; align-items: center; gap: 10px; margin: 0 0 30px; }
+.cinematic-copy h2 { font-size: clamp(64px, 9.4vw, 132px); line-height: .87; letter-spacing: -.09em; font-weight: 450; margin: 0; }
+.cinematic-copy h2 em { color: var(--accent); font-family: Georgia, serif; }
+.cinematic-description { color: #c1c3b9; font-size: 13px; line-height: 1.7; margin: 28px 0 0; }
+.cinematic-bottomline { position: absolute; z-index: 2; left: 5.7vw; right: 5.7vw; bottom: 35px; display: flex; justify-content: space-between; color: #c3c4b8; font-size: 8px; letter-spacing: .16em; }
+.cinematic-counter { font-variant-numeric: tabular-nums; }
+.cinematic-progress-track { position: absolute; z-index: 3; bottom: 0; left: 0; width: 100%; height: 2px; background: rgba(255,255,255,.16); }
+.cinematic-progress-track span { display: block; width: 0; height: 100%; background: var(--accent); box-shadow: 0 0 12px #c6a78388; }
+.cinematic-scroll-cue { position: absolute; z-index: 2; right: 5.7vw; bottom: 85px; display: flex; align-items: center; gap: 12px; color: #d6d2c7; font-size: 8px; letter-spacing: .16em; }
+.cinematic-scroll-cue span { color: var(--accent); font-size: 18px; }
+@media (max-width: 650px) {
+  .cinematic-sequence { height: 360vh; }
+  .cinematic-stage { min-height: 560px; }
+  .cinematic-vignette { background: linear-gradient(90deg, rgba(10,13,11,.78), rgba(10,13,11,.12)), linear-gradient(0deg, rgba(10,13,11,.74), transparent 42%); }
+  .cinematic-copy { left: 7vw; top: 38%; right: 7vw; }
+  .cinematic-copy h2 { font-size: clamp(58px, 16vw, 88px); }
+  .cinematic-description { font-size: 11px; margin-top: 18px; }
+  .cinematic-bottomline { left: 7vw; right: 7vw; bottom: 28px; font-size: 7px; }
+  .cinematic-scroll-cue { right: 7vw; bottom: 65px; font-size: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-sequence { height: 100svh; }
+}
